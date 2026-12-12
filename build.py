@@ -1,8 +1,9 @@
-"""Builds public/index.html from template.html + projects.json.
+"""Builds public/index.html (plus robots.txt and sitemap.xml) from template.html + projects.json.
 
 Run:  python3 build.py
 Everything lands in static HTML so link-preview crawlers and search engines see it.
 """
+import datetime
 import html
 import json
 import os
@@ -129,12 +130,76 @@ for g in data["groups"]:
 allp = [p for g in data["groups"] for p in g["projects"]]
 live = sum(1 for p in allp if p.get("url"))
 
-desc = ("Design projects by Sankha Cooray: PayNow deep-link tests, meta share cards, Pixels image search, "
-        "Helix Studio and ICE design-thinking programmes.")
+SITE = "https://design.sankhacooray.com/"
+
+desc = ("The design hub of the sankhacooray.com network: browser studios for print, cut, engrave and labels, "
+        "a PayNow link tester, share cards, and ICE design thinking.")
 assert 120 <= len(desc) <= 160, len(desc)
+ogdesc = ("Nine design projects, each shown as its own live share card: studios for print, cut, engrave and labels, "
+          "a PayNow link tester, and the ICE design-thinking sites.")
+
+# JSON-LD: the hub itself, the person behind it, and the nine cards as one ItemList.
+# Names, links and descriptions come from projects.json so the markup cannot drift from the page.
+# schema.org type (and app category, where one fits) per project — nothing here is a rating or a claim.
+SCHEMA = {
+    "PayNow": ("WebApplication", "FinanceApplication"),
+    "meta": ("WebSite", None),
+    "Pixels": ("WebApplication", "MultimediaApplication"),
+    "Helix Studio": ("SoftwareApplication", "DesignApplication"),
+    "Kerf Studio": ("SoftwareApplication", "DesignApplication"),
+    "Tapeline Studio": ("WebApplication", "DesignApplication"),
+    "Ream Studio": ("WebApplication", "BusinessApplication"),
+    "Platen": ("SoftwareApplication", "DesignApplication"),
+    "Design Thinking @ SL": ("WebSite", None),
+}
+
+
+def list_item(i, p):
+    typ, cat = SCHEMA.get(p["name"], ("WebSite", None))
+    item = {"@type": typ, "name": p["name"]}
+    if cat:
+        item["applicationCategory"] = cat
+    item["url"] = p["url"]
+    item["description"] = p["desc"]
+    return {"@type": "ListItem", "position": i, "url": p["url"], "item": item}
+
+
+linked = [p for p in allp if p.get("url")]
+blocks = [
+    {"@context": "https://schema.org", "@type": "WebSite",
+     "name": "design — Sankha Cooray", "alternateName": "design.sankhacooray.com",
+     "url": SITE, "inLanguage": "en", "description": desc},
+    {"@context": "https://schema.org", "@type": "Person", "name": "Sankha Cooray",
+     "url": "https://sankhacooray.com/",
+     "sameAs": ["https://github.com/sankhacooray", "https://ahlab.org/people/sankha-cooray/"]},
+    {"@context": "https://schema.org", "@type": "CollectionPage",
+     "name": "Design by Sankha Cooray — studios, tools and apps", "url": SITE, "inLanguage": "en",
+     "about": {"@type": "Person", "name": "Sankha Cooray"},
+     "mainEntity": {"@type": "ItemList", "name": "Design projects",
+                    "itemListOrder": "https://schema.org/ItemListUnordered",
+                    "numberOfItems": len(linked),
+                    "itemListElement": [list_item(i, p) for i, p in enumerate(linked, 1)]}},
+]
+jsonld = "\n".join('<script type="application/ld+json">%s</script>'
+                   % json.dumps(b, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+                   for b in blocks)
 
 out = (tpl.replace("{{GROUPS}}", "\n".join(groups)).replace("{{NAV}}", "".join(nav))
-       .replace("{{DESC}}", e(desc)))
+       .replace("{{DESC}}", e(desc)).replace("{{OGDESC}}", e(ogdesc)).replace("{{JSONLD}}", jsonld))
 os.makedirs(os.path.join(HERE, "public"), exist_ok=True)
 open(os.path.join(HERE, "public", "index.html"), "w").write(out)
-print("built public/index.html:", len(allp), "projects,", live, "live")
+
+# robots.txt + sitemap.xml. One page exists today; child pages get a <url> entry when they do.
+# Cloudflare can serve a zone-level robots.txt instead, so curl the live file after deploying.
+open(os.path.join(HERE, "public", "robots.txt"), "w").write(
+    "# design.sankhacooray.com — the design hub of the sankhacooray.com network.\n"
+    "User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % SITE)
+lastmod = datetime.date.fromtimestamp(max(os.path.getmtime(os.path.join(HERE, f))
+                                          for f in ("projects.json", "template.html", "build.py"))).isoformat()
+open(os.path.join(HERE, "public", "sitemap.xml"), "w").write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    f'  <url><loc>{SITE}</loc><lastmod>{lastmod}</lastmod></url>\n'
+    '</urlset>\n')
+print("built public/index.html:", len(allp), "projects,", live, "live;",
+      len(blocks), "JSON-LD blocks, robots.txt + sitemap.xml (lastmod", lastmod + ")")

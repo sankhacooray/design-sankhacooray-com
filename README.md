@@ -16,7 +16,8 @@ The VS Code workspace for the hub and its projects is `../design-sankhacooray-co
 | `projects.json` | The hub's content: design areas, projects, roles, years, live links |
 | `footer.html` | One-line footer, placed in the last section |
 | `template.html` | Page template (CSS + JS inline): studio palette, artboard hero, design-glyph particles |
-| `build.py` | Renders `public/index.html`; packs small areas side by side in balanced rows |
+| `build.py` | Renders `public/index.html`, `public/robots.txt` and `public/sitemap.xml`; packs small areas side by side in balanced rows |
+| `public/<key>.txt` | IndexNow key file (content = the file name). Ping it from the deploy step when a URL changes |
 | `public/thumbs/` | Local copies of each project's share image (800×420) |
 | `public/og.png` | 1200×630 share image, rendered from `og/og.html` |
 | `public/icon*.png`, `icon.svg`, `apple-touch-icon.png`, `manifest.webmanifest` | Icons + PWA manifest |
@@ -42,3 +43,12 @@ Share image: edit `og/og.html`, then render it and bump `?v=N` on `og:image`/`tw
 ```
 
 After deploying, curl the page, `og.png` and the icons to confirm 200s and the right content types.
+
+## Search
+
+`build.py` also writes `robots.txt` (allow all, names the sitemap) and `sitemap.xml` (the canonical URL,
+`lastmod` from the newest source file). The page carries WebSite, Person and CollectionPage/ItemList JSON-LD
+built from `projects.json`, so the markup cannot drift from the cards. Cloudflare can serve a zone-level
+`robots.txt` instead of the file in `public/` — after deploying, curl `/robots.txt` and `/sitemap.xml` to see
+what the Worker actually returns. Still open: Search Console verification, and the `/tools/`,
+`/tools/print-and-cut/`, `/interface/` and `/design-thinking/` pages the SEO profile proposes.

@@ -1,0 +1,5 @@
+# design.sankhacooray.com — the design hub of the sankhacooray.com network.
+User-agent: *
+Allow: /
+
+Sitemap: https://design.sankhacooray.com/sitemap.xml

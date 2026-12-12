@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>design — Sankha Cooray · visual & interaction design</title>
+<title>Design by Sankha Cooray — studios, tools and apps</title>
 <meta name="description" content="{{DESC}}">
 <link rel="canonical" href="https://design.sankhacooray.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="design · Sankha Cooray">
-<meta property="og:title" content="design — Sankha Cooray · visual &amp; interaction design">
-<meta property="og:description" content="{{DESC}}">
+<meta property="og:title" content="Design by Sankha Cooray — studios, tools and apps">
+<meta property="og:description" content="{{OGDESC}}">
 <meta property="og:url" content="https://design.sankhacooray.com/">
 <meta property="og:image" content="https://design.sankhacooray.com/og.png?v=2">
 <meta property="og:image:type" content="image/png">
@@ -19,8 +19,8 @@
 <meta property="og:image:alt" content="design.sankhacooray.com: visual and interaction design projects, with the share cards of PayNow, meta, Pixels and Design Thinking @ SL">
 <meta property="og:locale" content="en_SG">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="design — Sankha Cooray · visual &amp; interaction design">
-<meta name="twitter:description" content="{{DESC}}">
+<meta name="twitter:title" content="Design by Sankha Cooray — studios, tools and apps">
+<meta name="twitter:description" content="{{OGDESC}}">
 <meta name="twitter:image" content="https://design.sankhacooray.com/og.png?v=2">
 <meta name="twitter:image:alt" content="design.sankhacooray.com: visual and interaction design projects, with the share cards of PayNow, meta, Pixels and Design Thinking @ SL">
 
@@ -106,9 +106,13 @@ main{display:block}
 .group > .wrap{width:100%;box-sizing:border-box}
 .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,13vh,132px);line-height:.92;margin:.08em 0 .05em;letter-spacing:-.02em}
-h1 .dot{color:var(--accent)}
-.sub{font-family:var(--serif);font-size:clamp(26px,4.2vh,40px);line-height:1.15;margin:0;color:var(--dim)}
+h1 .wm{display:block}
+h1 .wm::after{content:".";color:var(--accent)}      /* the brand period, decoration only */
+h1 .by{display:block;font-family:var(--sans);font-size:clamp(14px,1.9vh,16px);font-weight:500;line-height:1.3;letter-spacing:.01em;margin-top:.5em;color:var(--muted)}
+.sub{font-family:var(--serif);font-size:clamp(26px,4.2vh,40px);line-height:1.15;margin:10px 0 0;color:var(--dim)}
 .lede{font-size:clamp(16px,2.25vh,19px);color:var(--dim);max-width:58ch;margin:clamp(12px,2.2vh,22px) 0 0}
+.lede a{color:var(--text);text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--line)}
+.lede a:hover{color:var(--accent);text-decoration-color:var(--accent)}
 .role-line{font-size:14.5px;color:var(--muted);max-width:60ch;margin-top:10px}
 .role-line b{color:var(--text);font-weight:600}
 
@@ -237,6 +241,7 @@ h1 .dot{color:var(--accent)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+{{JSONLD}}
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -251,10 +256,11 @@ h1 .dot{color:var(--accent)}
 <main id="home">
   <section class="group" data-solo id="top"><div class="wrap hero">
     <div>
-      <div class="eyebrow">A research hub by Sankha Cooray</div>
-      <h1>design<span class="dot">.</span></h1>
-      <p class="sub">Visual &amp; interaction design</p>
-      <p class="lede">How things look and how they feel to use: a shared house style for small web apps, the share cards they travel as, tools for images and the laser, and design-thinking programmes in Sri Lanka.</p>
+      <div class="eyebrow">A research hub in the sankhacooray.com network</div>
+      <h1><span class="wm">Design</span>
+        <span class="by">by Sankha Cooray</span></h1>
+      <p class="sub">Studios, tools and apps for visual work</p>
+      <p class="lede">Nine projects, each on its own site: browser studios that drive a flatbed cutter, a laser, a label printer and a UV printer, stock images searched and cropped in batches, planners and labels printed in one click, a <a href="https://paynow.sankhacooray.com/">PayNow link tester</a>, a gallery of this network's <a href="https://meta.sankhacooray.com/">share cards</a>, and the <a href="https://designthinking.lk/">ICE design-thinking programmes</a> in Sri Lanka. Every card below links straight to the project.</p>
       <p class="role-line">PayNow, meta, Pixels, Helix Studio, Kerf Studio, Tapeline Studio, Ream Studio and Platen are <b>mine</b>. I <b>co-own</b> the ICE programme sites.</p>
     </div>
     <div>
