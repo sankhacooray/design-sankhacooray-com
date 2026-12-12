@@ -215,7 +215,9 @@ h1 .by{display:block;font-family:var(--sans);font-size:clamp(14px,1.9vh,16px);fo
 /* rules 5, 18: footer, one line, pinned to the bottom of the last screen */
 .last{justify-content:flex-start}
 .last > .wrap:first-child{margin-top:auto}
-.footer{margin-top:auto;padding-top:clamp(18px,4vh,40px)}
+/* design-suite app bar (cdn sankha-apps.js) sits just above the footer; the pair sinks together */
+#scn-apps{margin-top:auto;padding-top:clamp(18px,4vh,40px);min-height:36px;color:var(--dim)}
+.footer{padding-top:clamp(12px,2.4vh,22px)}
 .footer .wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;font-size:13.5px;color:var(--muted)}
 .footer a{text-decoration:none;color:var(--dim)}
 .footer a:hover{color:var(--accent)}
@@ -466,5 +468,6 @@ h1 .by{display:block;font-family:var(--sans);font-size:clamp(14px,1.9vh,16px);fo
   b.addEventListener("click",function(){var n=eff()==="dark"?"light":"dark";try{localStorage.setItem(K,n)}catch(e){}r.setAttribute("data-theme",n);label()})})();
 </script>
 <script async src="https://sankhacooray.com/js/sankha-analytics.js"></script>
+<script defer src="https://cdn.sankhacooray.com/js/sankha-apps.js?v=20261212"></script>
 </body>
 </html>
